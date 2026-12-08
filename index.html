@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФСВНГ • Академия — Форма № 2. Лист прохождения ВВК</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚕️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --bg:#0b1524; --panel:#122036; --panel2:#1a2c47; --line:#2b4062;
+    --gold:#d8b45a; --gold-dim:#8f793d; --text:#dce3ee; --muted:#8fa0b8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Roboto Condensed',Arial,sans-serif;
+    min-height:100vh; padding:24px 16px 60px;
+  }
+  .wrap{max-width:860px; margin:0 auto;}
+
+  /* ── HEADER ── */
+  .org{font-family:'Roboto Mono',monospace; font-size:11px; letter-spacing:.35em;
+       color:var(--gold-dim); text-transform:uppercase; text-align:center;}
+  h1{font-size:30px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold);
+     text-align:center; margin:6px 0 2px; font-weight:700;}
+  .subtitle{text-align:center; font-size:17px; letter-spacing:.2em; color:var(--text); text-transform:uppercase;}
+  .tag{text-align:center; font-family:'Roboto Mono',monospace; font-size:10px; color:var(--muted);
+       letter-spacing:.3em; text-transform:uppercase; margin-top:4px;}
+  .rule{height:2px; margin:18px 0 26px;
+        background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);}
+
+  /* ── PANELS ── */
+  .panel{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--gold-dim);
+         padding:20px 22px 22px; margin-bottom:22px; position:relative;
+         box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  .panel h2{font-size:15px; letter-spacing:.25em; color:var(--gold); text-transform:uppercase;
+            margin-bottom:16px; display:flex; align-items:center; gap:12px;}
+  .panel h2 .num{font-family:'Roboto Mono',monospace; font-size:11px; color:var(--muted);
+                 border:1px solid var(--line); padding:3px 8px;}
+
+  /* ── FIELDS ── */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid .full{grid-column:1/-1;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+  .field label{display:block; font-family:'Roboto Mono',monospace; font-size:10px;
+               letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+  input,select,textarea{
+    width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    padding:10px 12px; font-family:'Roboto Mono',monospace; font-size:13px; outline:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--gold-dim);}
+  textarea{resize:vertical; min-height:64px;}
+  select{appearance:none; cursor:pointer;}
+  .opts{display:flex; gap:10px; flex-wrap:wrap;}
+  .opt{flex:1; min-width:120px; text-align:center; padding:9px 10px; border:1px solid var(--line);
+       background:var(--panel2); cursor:pointer; font-family:'Roboto Mono',monospace; font-size:12px;
+       letter-spacing:.06em; color:var(--muted); user-select:none; transition:.15s;}
+  .opt:hover{border-color:var(--gold-dim);}
+  .opt.sel{border-color:var(--gold); color:var(--gold); background:rgba(216,180,90,.1);}
+  .opt.big{min-width:60px; font-size:16px; font-weight:700;}
+
+  /* ── BUTTONS ── */
+  .btnrow{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;}
+  button{
+    flex:1; min-width:170px; padding:13px 10px; cursor:pointer; border:1px solid var(--gold-dim);
+    background:linear-gradient(180deg,rgba(216,180,90,.16),rgba(216,180,90,.05));
+    color:var(--gold); font-family:'Roboto Mono',monospace; font-size:12px;
+    letter-spacing:.2em; text-transform:uppercase; transition:.15s;
+  }
+  button:hover{background:rgba(216,180,90,.28);}
+  button.ghost{border-color:var(--line); color:var(--muted); background:transparent;}
+  button.ghost:hover{color:var(--text); border-color:var(--muted);}
+
+  /* ── DOC PREVIEW ── */
+  #doc{background:var(--panel); border:1px solid var(--line); padding:28px 30px; display:none;
+       box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  #doc .doc-org{font-family:'Roboto Mono',monospace; font-size:10px; letter-spacing:.3em;
+                color:var(--gold-dim); text-align:center; text-transform:uppercase;}
+  #doc .doc-title{text-align:center; color:var(--gold); font-size:22px; letter-spacing:.15em;
+                  text-transform:uppercase; margin:8px 0 2px; font-weight:700;}
+  #doc .doc-sub{text-align:center; font-family:'Roboto Mono',monospace; font-size:10px;
+                color:var(--muted); letter-spacing:.25em; text-transform:uppercase;}
+  #doc table{width:100%; border-collapse:collapse; margin-top:18px;}
+  #doc td{border:1px solid var(--line); padding:9px 12px; font-size:14px; vertical-align:top;}
+  #doc td.k{width:34%; color:var(--muted); font-family:'Roboto Mono',monospace; font-size:11px;
+            letter-spacing:.08em; text-transform:uppercase;}
+  #doc td.v{color:var(--text);}
+  #doc .sep td{background:var(--panel2); color:var(--gold); font-size:12px;
+               font-family:'Roboto Mono',monospace; letter-spacing:.2em; text-transform:uppercase;}
+  #doc .sig{margin-top:22px; font-family:'Roboto Mono',monospace; font-size:12px; color:var(--muted);}
+  .hint{text-align:center; font-family:'Roboto Mono',monospace; font-size:10px; color:var(--muted);
+        letter-spacing:.15em; text-transform:uppercase; margin:14px 0 8px;}
+  #toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%);
+         background:var(--panel2); border:1px solid var(--gold-dim); color:var(--gold);
+         padding:10px 22px; font-family:'Roboto Mono',monospace; font-size:12px;
+         letter-spacing:.1em; opacity:0; pointer-events:none; transition:.3s; z-index:99;}
+  #toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="org">ФСВНГ • Академия войск Национальной гвардии</div>
+  <h1>Медицинское подразделение</h1>
+  <div class="subtitle">Форма № 2. Лист прохождения ВВК</div>
+  <div class="tag">Служебная документация</div>
+  <div class="rule"></div>
+
+  <!-- 01 -->
+  <div class="panel">
+    <h2><span class="num">01</span> Общие сведения</h2>
+    <div class="grid">
+      <div class="field full"><label>Дата и время</label>
+        <input type="datetime-local" id="f_datetime"></div>
+      <div class="field"><label>Военнослужащий — ФИО</label>
+        <input type="text" id="f_name" placeholder="Иванов Иван Иванович"></div>
+      <div class="field"><label>Военнослужащий — ID</label>
+        <input type="text" id="f_id" placeholder="@user_id"></div>
+      <div class="field full"><label>Основание проведения</label>
+        <div class="opts" id="opt_basis">
+          <div class="opt" data-v="Направление">Направление</div>
+          <div class="opt sel" data-v="Обращение">Обращение</div>
+          <div class="opt" data-v="Травма">Травма</div>
+          <div class="opt" data-v="Плановое обследование">Плановое обследование</div>
+        </div></div>
+      <div class="field full"><label>Состав комиссии</label>
+        <textarea id="f_commission" placeholder="ФИО, должности членов комиссии"></textarea></div>
+      <div class="field full"><label>Медицинский сотрудник</label>
+        <input type="text" id="f_medic" placeholder="Имя Фамилия | Статический ID"></div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="panel">
+    <h2><span class="num">02</span> Обследование</h2>
+    <div class="grid">
+      <div class="field full"><label>1. Жалобы</label>
+        <textarea id="f_complaints" placeholder="Отсутствуют / указать"></textarea></div>
+      <div class="field full"><label>2. Анамнез</label>
+        <textarea id="f_anamnesis" placeholder="Сведения о состоянии здоровья, перенесённых заболеваниях и травмах"></textarea></div>
+      <div class="field full"><label>3. Результаты обследования</label>
+        <textarea id="f_results" placeholder="Результаты осмотра и исследований"></textarea></div>
+      <div class="field full"><label>4. Дополнительное обследование</label>
+        <div class="opts" id="opt_extra">
+          <div class="opt sel" data-v="Не требуется">Не требуется</div>
+          <div class="opt" data-v="Назначено">Назначено</div>
+        </div></div>
+      <div class="field full" id="extra_block" style="display:none">
+        <div class="grid">
+          <div class="field"><label>Срок дополнительного обследования</label>
+            <input type="text" id="f_extra_deadline" placeholder="До 20.12.2026"></div>
+          <div class="field"><label>Кому назначено</label>
+            <input type="text" id="f_extra_person" placeholder="ФИО / подразделение"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="panel">
+    <h2><span class="num">03</span> Заключение</h2>
+    <div class="grid">
+      <div class="field full"><label>5. Категория годности</label>
+        <div class="opts" id="opt_category">
+          <div class="opt big" data-v="А">А</div>
+          <div class="opt big" data-v="Б">Б</div>
+          <div class="opt big" data-v="В">В</div>
+          <div class="opt big" data-v="Д">Д</div>
+        </div></div>
+      <div class="field full"><label>6. Рекомендации комиссии</label>
+        <textarea id="f_recommend" placeholder="Рекомендации по дальнейшему прохождению службы"></textarea></div>
+      <div class="field full"><label>Подписи членов комиссии</label>
+        <textarea id="f_signs" placeholder="Подписи / ссылки на подписи"></textarea></div>
+    </div>
+    <div class="btnrow">
+      <button onclick="buildDoc()">Сформировать бланк</button>
+      <button class="ghost" onclick="clearAll()">Очистить поля</button>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div id="doc">
+    <div class="doc-org">ФСВНГ • Академия войск Национальной гвардии</div>
+    <div class="doc-title">Форма № 2</div>
+    <div class="doc-sub">Лист прохождения ВВК • Служебная документация</div>
+    <table id="docTable"></table>
+    <div class="sig" id="docSig"></div>
+  </div>
+
+  <div class="hint" id="exportRow" style="display:none">Скачайте изображение и прикрепите его к сообщению в Discord.</div>
+  <div class="btnrow" id="exportBtns" style="display:none">
+    <button onclick="dlPNG()">Скачать заключение PNG</button>
+    <button onclick="copyDiscord()">Копировать для Discord</button>
+    <button class="ghost" onclick="printPDF()">Сохранить PDF / печать</button>
+    <button class="ghost" onclick="dlTXT()">Скачать TXT</button>
+  </div>
+
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* выбор переключаемых опций */
+document.querySelectorAll('.opts').forEach(box=>{
+  box.addEventListener('click', e=>{
+    if(!e.target.classList.contains('opt')) return;
+    box.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+    e.target.classList.add('sel');
+    if(box.id==='opt_extra'){
+      $('extra_block').style.display = e.target.dataset.v==='Назначено' ? 'block' : 'none';
+    }
+  });
+});
+const pick = id => $(id).querySelector('.opt.sel')?.dataset.v || '—';
+const val = id => $(id).value.trim() || '—';
+
+/* таблица из полей формы */
+const rows = [
+  ['01. ОБЩИЕ СВЕДЕНИЯ', null],
+  ['Дата и время', () => $('f_datetime').value ? $('f_datetime').value.replace('T',' • ') : '—'],
+  ['Военнослужащий', () => {
+    const n=val('f_name'), i=val('f_id');
+    return (n!=='—'||i!=='—') ? `${n} • ${i}` : '—';
+  }],
+  ['Основание проведения', () => pick('opt_basis')],
+  ['Состав комиссии', () => val('f_commission')],
+  ['Медицинский сотрудник', () => val('f_medic')],
+  ['02. ОБСЛЕДОВАНИЕ', null],
+  ['1. Жалобы', () => val('f_complaints')],
+  ['2. Анамнез', () => val('f_anamnesis')],
+  ['3. Результаты обследования', () => val('f_results')],
+  ['4. Дополнительное обследование', () => {
+    if(pick('opt_extra')==='Назначено'){
+      return `Назначено • срок: ${val('f_extra_deadline')} • кому: ${val('f_extra_person')}`;
+    }
+    return 'Не требуется';
+  }],
+  ['03. ЗАКЛЮЧЕНИЕ', null],
+  ['5. Категория годности', () => pick('opt_category')],
+  ['6. Рекомендации комиссии', () => val('f_recommend')],
+];
+
+function buildDoc(){
+  let html = '';
+  rows.forEach(([k,fn])=>{
+    html += fn
+      ? `<tr><td class="k">${k}</td><td class="v">${esc(fn())}</td></tr>`
+      : `<tr class="sep"><td colspan="2">${k}</td></tr>`;
+  });
+  $('docTable').innerHTML = html;
+  $('docSig').innerHTML = 'Подписи членов комиссии: ' + esc(val('f_signs'));
+  $('doc').style.display = 'block';
+  $('exportRow').style.display = 'block';
+  $('exportBtns').style.display = 'flex';
+  $('doc').scrollIntoView({behavior:'smooth'});
+  toast('Бланк сформирован');
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function clearAll(){
+  document.querySelectorAll('input,textarea').forEach(i=>i.value='');
+  ['opt_basis','opt_extra','opt_category'].forEach(id=>{
+    $(id).querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+    $(id).querySelector('.opt').classList.add('sel');
+  });
+  $('extra_block').style.display='none';
+  $('doc').style.display='none'; $('exportRow').style.display='none';
+  $('exportBtns').style.display='none';
+  toast('Поля очищены');
+}
+
+/* ── экспорт ── */
+function dlPNG(){
+  html2canvas($('doc'),{backgroundColor:'#122036',scale:2}).then(c=>{
+    const a=document.createElement('a');
+    a.download='forma_2_vvk_'+Date.now()+'.png';
+    a.href=c.toDataURL('image/png'); a.click();
+  });
+}
+function copyDiscord(){
+  let t='**ФСВНГ • Академия — Форма № 2. Лист прохождения ВВК**\n';
+  rows.forEach(([k,fn])=>{ if(fn) t+=`> **${k}:** ${fn()}\n`; });
+  t+=`> **Подписи членов комиссии:** ${val('f_signs')}`;
+  navigator.clipboard.writeText(t).then(()=>toast('Скопировано для Discord'));
+}
+function printPDF(){
+  const w=window.open('','_blank');
+  w.document.write('<title>Форма № 2</title><body style="font-family:monospace;padding:30px">'+
+    $('doc').outerHTML+'</body>');
+  w.document.close(); w.print();
+}
+function dlTXT(){
+  let t='=== ФСВНГ • АКАДЕМИЯ ВОЙСК НАЦИОНАЛЬНОЙ ГВАРДИИ ===\n';
+  t+='ФОРМА № 2. ЛИСТ ПРОХОЖДЕНИЯ ВВК\n\n';
+  rows.forEach(([k,fn])=>{ if(fn) t+=`${k}: ${fn()}\n`; });
+  t+=`Подписи членов комиссии: ${val('f_signs')}\n`;
+  const b=new Blob([t],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download='forma_2_vvk.txt'; a.click();
+}
+
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+</script>
+</body>
+</html>
